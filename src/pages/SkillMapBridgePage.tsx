@@ -49,6 +49,24 @@ function categorizeSkill(category: string): keyof ReturnType<typeof useWorkspace
   return 'other';
 }
 
+function isValidHttpUrl(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function isValidApiUrl(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/')) return !trimmed.startsWith('//');
+  return isValidHttpUrl(trimmed);
+}
+
 export const SkillMapBridgePage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { masterProfile, updateMasterProfile, resumes } = useWorkspace();
@@ -123,14 +141,32 @@ export const SkillMapBridgePage: React.FC = () => {
   );
 
   const handleSaveEndpoints = () => {
-    setSkillMapBaseUrl(skillMapUrl);
-    setSkillMapApiUrl(skillMapApiUrl);
+    if (!isValidHttpUrl(skillMapUrl)) {
+      showToast('Enter a valid http:// or https:// SkillMap X Web URL.', 'error');
+      return;
+    }
+    if (!isValidApiUrl(skillMapApiUrl)) {
+      showToast('Enter a valid API URL starting with http://, https://, or /.', 'error');
+      return;
+    }
+    const cleanWeb = skillMapUrl.trim().replace(/\/+$/, '');
+    const cleanApi = skillMapApiUrl.trim().replace(/\/+$/, '');
+    setSkillMapUrl(cleanWeb);
+    setSkillMapApiUrlState(cleanApi);
+    setSkillMapBaseUrl(cleanWeb);
+    setSkillMapApiUrl(cleanApi);
     showToast('Saved SkillMap X endpoint configuration.', 'success');
-    void runHealthCheck(skillMapApiUrl);
+    void runHealthCheck(cleanApi);
   };
 
   const handleLaunchBridge = () => {
-    setSkillMapBaseUrl(skillMapUrl);
+    if (!isValidHttpUrl(skillMapUrl)) {
+      showToast('Enter a valid http:// or https:// SkillMap X Web URL before launching.', 'error');
+      return;
+    }
+    const cleanWeb = skillMapUrl.trim().replace(/\/+$/, '');
+    setSkillMapUrl(cleanWeb);
+    setSkillMapBaseUrl(cleanWeb);
     const url = getSkillMapBridgeUrl(missingSkills, targetRole, {
       company: targetCompany,
       profile: masterProfile,
@@ -142,7 +178,13 @@ export const SkillMapBridgePage: React.FC = () => {
   };
 
   const handleOpenRoadmap = () => {
-    setSkillMapBaseUrl(skillMapUrl);
+    if (!isValidHttpUrl(skillMapUrl)) {
+      showToast('Enter a valid http:// or https:// SkillMap X Web URL before opening the roadmap.', 'error');
+      return;
+    }
+    const cleanWeb = skillMapUrl.trim().replace(/\/+$/, '');
+    setSkillMapUrl(cleanWeb);
+    setSkillMapBaseUrl(cleanWeb);
     const url = getSkillMapRoadmapUrl(missingSkills, targetRole, {
       company: targetCompany,
       profile: masterProfile,
@@ -250,15 +292,23 @@ export const SkillMapBridgePage: React.FC = () => {
       );
       incomingPayload.completed_projects.forEach((cp) => {
         if (!cp.title || existingProjTitles.has(cp.title.trim().toLowerCase())) return;
+        const highlights = [
+          `Completed verified ${cp.difficulty} proof-of-work project on SkillMap X.`,
+          ...(typeof cp.score === 'number' && Number.isFinite(cp.score)
+            ? [`Verified evaluation score: ${Math.round(cp.score)}/100.`]
+            : []),
+          ...(cp.deliverables || []).slice(0, 2).map((d) => `Delivered: ${d}`),
+        ];
+        const githubUrl = cp.repo_url && isValidHttpUrl(cp.repo_url) ? cp.repo_url.trim() : undefined;
+        const demoUrl = cp.demo_url && isValidHttpUrl(cp.demo_url) ? cp.demo_url.trim() : undefined;
         updatedProfile.projects.push({
           id: `smx_proj_${cp.id || Date.now()}`,
           name: cp.title,
           description: cp.description || `Verified ${cp.difficulty} proof-of-work project completed on SkillMap X.`,
+          ...(githubUrl ? { githubUrl } : {}),
+          ...(demoUrl ? { url: demoUrl } : {}),
           technologies: Array.isArray(cp.technologies) ? cp.technologies : [],
-          highlights: [
-            `Completed verified ${cp.difficulty} proof-of-work project on SkillMap X.`,
-            ...(cp.deliverables || []).slice(0, 2).map((d) => `Delivered: ${d}`),
-          ],
+          highlights,
           date: new Date().toISOString().slice(0, 7),
         });
         existingProjTitles.add(cp.title.trim().toLowerCase());
@@ -267,15 +317,26 @@ export const SkillMapBridgePage: React.FC = () => {
     }
 
     if (mergeLinks) {
-      if (incomingPayload.profile.github_url && !updatedProfile.personalInfo.github) {
-        updatedProfile.personalInfo.github = incomingPayload.profile.github_url;
+      if (
+        incomingPayload.profile.github_url &&
+        isValidHttpUrl(incomingPayload.profile.github_url) &&
+        !updatedProfile.personalInfo.github
+      ) {
+        updatedProfile.personalInfo.github = incomingPayload.profile.github_url.trim();
       }
-      if (incomingPayload.profile.portfolio_url && !updatedProfile.personalInfo.portfolio) {
-        updatedProfile.personalInfo.portfolio = incomingPayload.profile.portfolio_url;
+      if (
+        incomingPayload.profile.portfolio_url &&
+        isValidHttpUrl(incomingPayload.profile.portfolio_url) &&
+        !updatedProfile.personalInfo.portfolio
+      ) {
+        updatedProfile.personalInfo.portfolio = incomingPayload.profile.portfolio_url.trim();
       }
     }
 
     updateMasterProfile(updatedProfile);
+    if (incomingPayload.skill_gaps.length > 0) {
+      setMissingSkillsText(incomingPayload.skill_gaps.map((g) => g.skill_name).join(', '));
+    }
     const snap = saveSkillMapSyncSnapshot(incomingPayload);
     setLastSnapshot(snap);
     showToast(

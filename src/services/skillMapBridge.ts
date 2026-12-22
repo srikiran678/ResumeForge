@@ -60,6 +60,9 @@ export interface SkillMapCompletedProject {
   technologies: string[];
   deliverables: string[];
   status: string;
+  repo_url?: string | null;
+  demo_url?: string | null;
+  score?: number | null;
 }
 
 export interface SkillMapExportPayload {

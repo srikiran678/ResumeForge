@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-forge-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-forge-500 dark:text-slate-500 gap-2">
+        <div className="pt-6 border-t border-forge-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-forge-500 dark:text-slate-500 gap-2 sm:pr-32">
           <div>
             &copy; {CURRENT_YEAR} ResumeForge. Built for student career empowerment.
           </div>

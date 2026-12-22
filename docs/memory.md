@@ -209,6 +209,11 @@
     - Added `/skillmap-bridge` hub page (`SkillMapBridgePage.tsx`) supporting outbound context handoff and user-confirmed inbound merging of verified skills, completed proof-of-work projects, and links into `MasterProfile`.
     - Fixed `LoginPage.tsx` to preserve `location.state.from.search` so returning bridge payloads survive authentication.
     - Updated `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx`, `DashboardPage.tsx`, `MasterProfilePage.tsx`, `JobMatchRadarPage.tsx`, and `UpskillingRoadmapPage.tsx` to connect cleanly to SkillMap X.
+  - **Runtime, Security & Data-Sync Bug Fixes:**
+    - Wrapped `resumeforge_current_user` `JSON.parse` in `AuthContext.tsx` with `try/catch` and field validation to prevent boot crashes from corrupt storage.
+    - Added `'noopener,noreferrer'` to both `window.open('/r/' + link.slug, ...)` calls in `SettingsPage.tsx`.
+    - Added `sm:pr-32` clearance to `Footer.tsx` bottom row so the floating `Assistant` pill does not overlap `"100% Free Forever"`.
+    - Enforced explicit `http://`/`https://` (and relative `/...` for API URL) validation with error toasts in `SkillMapBridgePage.tsx`, and extended `handleMergeIntoMasterProfile` + `skillMapBridge.ts` to merge `repo_url`, `demo_url`, evaluation `score`, and remaining `skill_gaps`.
 - **November 2026:**
   - **White Page Elimination & Global Error Boundary Hardening:**
     - Integrated top-level and route-level `ErrorBoundary` in `src/App.tsx` and `src/components/common/ErrorBoundary.tsx` to trap unhandled render exceptions, display informative error banners, and provide recovery actions ("Reload Page", "Go to Dashboard") instead of a blank white screen.

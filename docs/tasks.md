@@ -272,7 +272,13 @@
 | **SMX-03** | Update Navbar, Footer, Command Palette, Dashboard, Master Profile, Job Match Radar, Upskilling Roadmap, and Login query preservation | Completed | SMX-01, SMX-02 | Removes hardcoded `localhost:5173/learn` and stale copy; preserves `location.state.from.search` on login. | `src/shared/layout/Navbar.tsx`, `src/shared/layout/Footer.tsx`, `src/shared/command/CommandPalette.tsx`, `src/pages/LoginPage.tsx`, `src/pages/DashboardPage.tsx`, `src/pages/MasterProfilePage.tsx`, `src/pages/JobMatchRadarPage.tsx`, `src/pages/UpskillingRoadmapPage.tsx` | Verified `/dashboard`, `/upskilling`, and `/skillmap-bridge` live with zero app/API errors. |
 | **SMX-04** | Document shared integration architecture | Completed | SMX-01 | Cross-repo integration spec with Mermaid diagram, endpoints, security invariants, and local run commands. | `docs/skillmapx-integration.md`, `docs/architecture.md`, `docs/memory.md` | Verified documentation parity with implementation. |
 
+---
 
+## 23. Runtime, Security & Bridge Data-Sync Bug Fixes
 
-
-
+| Task ID | Description | Status | Dependencies | Acceptance Criteria | Relevant Files | Verification Performed |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **BUG-01** | Guard `JSON.parse` on boot for `resumeforge_current_user` | Completed | None | Corrupt `localStorage` entries are safely discarded instead of crashing `AuthProvider` on boot. | `src/context/AuthContext.tsx` | Verified via `oxlint` (0 errors) and `npm run build` (`3.39s`). |
+| **BUG-02** | Prevent reverse tabnabbing on public share link `window.open` calls | Completed | None | Both `/r/:slug` `window.open` calls pass `'noopener,noreferrer'`. | `src/pages/SettingsPage.tsx` | Verified via `oxlint` (0 errors) and `npm run build`. |
+| **BUG-03** | Prevent floating `Assistant` pill from overlapping footer bottom-right copy | Completed | None | Footer bottom bar includes `sm:pr-32` clearance on desktop. | `src/shared/layout/Footer.tsx` | Verified in browser (`1280×760`): `19.05px` clear gap between `"100% Free Forever"` and `"Assistant"` pill; `npm run build` passed. |
+| **BUG-04** | Validate bridge endpoint URLs and merge `repo_url`, `demo_url`, evaluation `score`, and remaining skill gaps | Completed | SMX-02 | Invalid schemes (e.g., `javascript:`) rejected with error toast; completed projects preserve `githubUrl`, `url`, and score highlight; `missingSkillsText` updates from `skill_gaps`. | `src/services/skillMapBridge.ts`, `src/pages/SkillMapBridgePage.tsx` | Verified via `oxlint` (0 errors) and `npm run build` (`3.39s`). |

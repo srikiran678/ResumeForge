@@ -22,8 +22,23 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('resumeforge_current_user');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('resumeforge_current_user');
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed.id === 'string' && typeof parsed.email === 'string') {
+        return parsed as User;
+      }
+      localStorage.removeItem('resumeforge_current_user');
+      return null;
+    } catch {
+      try {
+        localStorage.removeItem('resumeforge_current_user');
+      } catch {
+        // ignore storage errors
+      }
+      return null;
+    }
   });
   const [loading, setLoading] = useState(isInsforgeConfigured);
   const [authError, setAuthError] = useState<string | null>(() => {
