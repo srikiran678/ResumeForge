@@ -226,6 +226,15 @@ export const MasterProfilePage: React.FC = () => {
               <span>Export</span>
             </button>
 
+            <Link
+              to="/skillmap-bridge"
+              className="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/80 font-bold text-xs transition-colors cursor-pointer"
+              title="Sync profile & verified skills with SkillMap X"
+            >
+              <TrendingUp className="size-3.5" />
+              <span>SkillMap X</span>
+            </Link>
+
             <button
               onClick={() => setCreateModalOpen(true)}
               className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 font-extrabold text-xs shadow-md transition-all cursor-pointer"

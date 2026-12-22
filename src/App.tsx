@@ -37,6 +37,7 @@ const SalaryIntelligencePage = React.lazy(() => import('./pages/SalaryIntelligen
 const UpskillingRoadmapPage = React.lazy(() => import('./pages/UpskillingRoadmapPage').then(m => ({ default: m.UpskillingRoadmapPage })));
 const JobSearchExplorerPage = React.lazy(() => import('./pages/JobSearchExplorerPage').then(m => ({ default: m.JobSearchExplorerPage })));
 const ApplicationAnalyticsPage = React.lazy(() => import('./pages/ApplicationAnalyticsPage').then(m => ({ default: m.ApplicationAnalyticsPage })));
+const SkillMapBridgePage = React.lazy(() => import('./pages/SkillMapBridgePage').then(m => ({ default: m.SkillMapBridgePage })));
 
 const AppContent: React.FC = () => {
   const location = useLocation();
@@ -94,6 +95,8 @@ const AppContent: React.FC = () => {
             <Route path="/job-match" element={<ProtectedRoute><JobMatchRadarPage /></ProtectedRoute>} />
             <Route path="/salary-intel" element={<ProtectedRoute><SalaryIntelligencePage /></ProtectedRoute>} />
             <Route path="/upskilling" element={<ProtectedRoute><UpskillingRoadmapPage /></ProtectedRoute>} />
+            <Route path="/skillmap-bridge" element={<ProtectedRoute><SkillMapBridgePage /></ProtectedRoute>} />
+            <Route path="/integrations/skillmap" element={<ProtectedRoute><SkillMapBridgePage /></ProtectedRoute>} />
 
             {/* Protected Admin Resume Library Agent Routes */}
             <Route path="/admin" element={<ProtectedRoute><AdminTemplateDashboardPage /></ProtectedRoute>} />

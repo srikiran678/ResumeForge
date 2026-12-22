@@ -261,6 +261,17 @@
 | **WHT-04** | Vector PDF Export NPE Guard on Social Profiles | Completed | None | Fix unhandled `TypeError` when profile URL is undefined in `basics.profiles` during `@react-pdf/renderer` compilation. | [`src/modules/templates/components/ResumePDF.tsx`](file:///C:/project/src/modules/templates/components/ResumePDF.tsx) | Tested PDF download: generates valid binary blob without crashing. |
 | **WHT-05** | Production Build & Live Deployment to GitHub | Completed | WHT-01..04 | Clean build with `npm run build` and `npm run lint` (0 errors), followed by git commit and push to `srikiran678/ResumeForge.git` on branch `main`. | All files | `npm run build` completed in 2.44s with 0 errors; 17/17 routes verified in automated browser test. |
 
+---
+
+## 22. SkillMap X Bidirectional Bridge (Contract v1.0)
+
+| Task ID | Description | Status | Dependencies | Acceptance Criteria | Relevant Files | Verification Performed |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **SMX-01** | Upgrade `skillMapBridge.ts` to Contract v1.0 with real SkillMap X routes, Base64URL payload encoding, and API health probe | Completed | None | Replaces broken `/learn` & `/roadmap` links with `/bridge` deep links carrying known skills, missing gaps, role, company, and return URL. | `src/services/skillMapBridge.ts`, `.env.example`, `vite.config.ts` | Build passed (2.93s); live `/skillmap-bridge` showed **SkillMap X API Online (19ms)** with 13 Careers, 45 Skills, 4 Projects. |
+| **SMX-02** | Build dedicated `/skillmap-bridge` hub page with user-confirmed merge | Completed | SMX-01 | Shows live SkillMap X API status, catalog counts, outbound export, inbound preview with checkboxes, and merges verified skills & projects into `MasterProfile`. | `src/pages/SkillMapBridgePage.tsx`, `src/App.tsx` | Build passed; live browser verified status badge, catalog pills, and outbound/inbound cards. |
+| **SMX-03** | Update Navbar, Footer, Command Palette, Dashboard, Master Profile, Job Match Radar, Upskilling Roadmap, and Login query preservation | Completed | SMX-01, SMX-02 | Removes hardcoded `localhost:5173/learn` and stale copy; preserves `location.state.from.search` on login. | `src/shared/layout/Navbar.tsx`, `src/shared/layout/Footer.tsx`, `src/shared/command/CommandPalette.tsx`, `src/pages/LoginPage.tsx`, `src/pages/DashboardPage.tsx`, `src/pages/MasterProfilePage.tsx`, `src/pages/JobMatchRadarPage.tsx`, `src/pages/UpskillingRoadmapPage.tsx` | Verified `/dashboard`, `/upskilling`, and `/skillmap-bridge` live with zero app/API errors. |
+| **SMX-04** | Document shared integration architecture | Completed | SMX-01 | Cross-repo integration spec with Mermaid diagram, endpoints, security invariants, and local run commands. | `docs/skillmapx-integration.md`, `docs/architecture.md`, `docs/memory.md` | Verified documentation parity with implementation. |
+
 
 
 

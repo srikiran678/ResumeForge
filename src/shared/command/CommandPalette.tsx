@@ -162,6 +162,14 @@ export const CommandPalette: React.FC = () => {
       run: () => navigate('/upskilling'),
     },
     {
+      id: 'skillmap_bridge',
+      title: 'SkillMap X Bridge',
+      subtitle: 'Sync skill gaps, verified skills & prerequisite DAG',
+      category: 'Career Suite',
+      icon: ArrowRight,
+      run: () => navigate('/skillmap-bridge'),
+    },
+    {
       id: 'company_templates',
       title: 'Company-Curated Templates',
       subtitle: 'ATS templates tailored for top tech employers',

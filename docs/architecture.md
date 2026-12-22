@@ -140,6 +140,7 @@ Configured in [`src/App.tsx`](file:///C:/project/src/App.tsx) using `react-route
 | `/portfolio` | `PortfolioPage` | Protected | Instant web portfolio with QR code & themes. |
 | `/settings` | `SettingsPage` | Protected | Privacy controls, cloud sync diagnostics, data reset. |
 | `/admin/templates`| `AdminTemplateDashboardPage` | Protected | Admin curation for company template library. |
+| `/skillmap-bridge` | `SkillMapBridgePage` | Protected | Bidirectional Contract v1.0 sync hub with SkillMap X (see [`docs/skillmapx-integration.md`](file:///home/antigravity/srikiran678/ResumeForge/docs/skillmapx-integration.md)). |
 | `/r/:slug` | `PublicResumePage` | Public | Unlisted or public share link for recruiter review. |
 
 ---

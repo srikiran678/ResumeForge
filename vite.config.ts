@@ -16,12 +16,26 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     cors: true,
+    proxy: {
+      '/skillmap-api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/skillmap-api/, '/api/v1'),
+      },
+    },
   },
   preview: {
     host: true,
     port: 3000,
     strictPort: true,
     cors: true,
+    proxy: {
+      '/skillmap-api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/skillmap-api/, '/api/v1'),
+      },
+    },
   },
   build: {
     chunkSizeWarningLimit: 600,

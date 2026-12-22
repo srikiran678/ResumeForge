@@ -202,6 +202,13 @@
 ## 8. Recent Changes Log & Next Recommended Actions
 
 ### Recent Changes
+- **December 2026:**
+  - **Bidirectional SkillMap X Bridge (Contract v1.0):**
+    - Fixed broken `/learn` and `/roadmap` deep links and removed hardcoded `http://localhost:5173/learn` from `Footer.tsx`.
+    - Upgraded `src/services/skillMapBridge.ts` with UTF-8 safe Base64URL payload encoding, configurable frontend/API URLs, live `/api/v1/integrations/status` health probing, and `SkillMapSyncSnapshot` persistence.
+    - Added `/skillmap-bridge` hub page (`SkillMapBridgePage.tsx`) supporting outbound context handoff and user-confirmed inbound merging of verified skills, completed proof-of-work projects, and links into `MasterProfile`.
+    - Fixed `LoginPage.tsx` to preserve `location.state.from.search` so returning bridge payloads survive authentication.
+    - Updated `Navbar.tsx`, `Footer.tsx`, `CommandPalette.tsx`, `DashboardPage.tsx`, `MasterProfilePage.tsx`, `JobMatchRadarPage.tsx`, and `UpskillingRoadmapPage.tsx` to connect cleanly to SkillMap X.
 - **November 2026:**
   - **White Page Elimination & Global Error Boundary Hardening:**
     - Integrated top-level and route-level `ErrorBoundary` in `src/App.tsx` and `src/components/common/ErrorBoundary.tsx` to trap unhandled render exceptions, display informative error banners, and provide recovery actions ("Reload Page", "Go to Dashboard") instead of a blank white screen.

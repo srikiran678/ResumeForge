@@ -35,7 +35,10 @@ export const LoginPage: React.FC = () => {
     return null;
   });
 
-  const destination = (location.state as any)?.from?.pathname || '/dashboard';
+  const fromState = (location.state as { from?: { pathname?: string; search?: string } } | null)?.from;
+  const destination = fromState?.pathname
+    ? `${fromState.pathname}${fromState.search || ''}`
+    : '/dashboard';
 
   // If already authenticated, redirect away from login
   useEffect(() => {
